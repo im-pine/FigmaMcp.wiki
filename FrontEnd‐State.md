@@ -1,0 +1,73 @@
+# 🔀 State
+
+## 상태 관리 구조
+
+상태를 **서버 상태**와 **클라이언트 상태**로 나누고, 각각 다른 도구가 맡는다.
+
+구분 | 데이터 | 저장 위치 | 관리 도구
+-- | -- | -- | --
+Server State | 상품, 주문, 주문 상태 | PostgreSQL | TanStack Query
+Client State | 장바구니, 상품 옵션 선택 | 브라우저 localStorage | Zustand
+Local State | 주문서 입력, UI 상태 | 컴포넌트 | React state
+
+***
+
+## TanStack Query
+
+### 선택 이유
+
+관리자가 상품이나 주문 상태를 변경하면 목록 화면에 바로 반영되어야 한다.
+캐싱, 재요청, mutation 이후 동기화가 필요하므로 서버 상태 관리를 TanStack Query에 맡긴다.
+
+### 사용 방식
+
+- Server Component에서 미리 조회한 데이터를 `dehydrate` → `HydrationBoundary`로 Query 캐시에 넘겨 첫 화면을 바로 표시한다.
+- 변경은 `useMutation` → Server Action 호출 → 성공 시 `invalidateQueries`로 목록을 갱신한다.
+- `staleTime`을 설정해 서버에서 받은 첫 데이터를 화면이 뜨자마자 다시 요청하지 않게 한다.
+
+### 규칙
+
+- TanStack Query로 관리하는 화면은 `invalidateQueries`로만 갱신한다. Next.js의 `revalidatePath`와 섞으면 데이터 출처가 둘이 되어 화면이 엇갈릴 수 있다.
+
+***
+
+## Zustand
+
+### 선택 이유
+
+클라이언트 상태는 장바구니, 상품 옵션처럼 단순한 전역 상태가 대부분이다.
+Jotai처럼 atom 단위로 나누기보다, 장바구니의 상태와 action(담기 · 수량 변경 · 삭제)을 **하나의 store로 묶는 편이 도메인을 이해하기 쉽다**고 판단했다.
+초기 설정과 보일러플레이트가 적고 `persist` 적용이 간단해, 개발 속도가 핵심인 이 프로젝트에 맞는다.
+
+### Hydration 처리
+
+`persist`로 저장한 장바구니는 브라우저에만 있어서, 서버가 그린 화면(빈 장바구니)과 브라우저 화면이 달라지는 hydration 불일치가 생길 수 있다.
+TanStack Query의 hydration은 서버 데이터만 다루므로 이 문제를 해결하지 않는다.
+
+```
+persist 옵션: skipHydration: true
+ └─ 클라이언트에서 useEffect → useCartStore.persist.rehydrate()
+```
+
+### 장바구니 금액
+
+장바구니는 브라우저에 저장되므로 사용자가 가격을 바꿔 보낼 수 있다.
+주문 금액은 클라이언트가 보낸 가격이 아니라 서버에서 DB 가격으로 다시 계산한다. ([Architecture](https://github.com/im-pine/FigmaMcp/wiki/BackEnd%E2%80%90Architecture) 참고)
+
+
+
+***
+
+<details>
+<summary>💻 Code</summary>
+
+- [장바구니 store] 코드 작업 이후 추가 예정
+- [Query 설정] 코드 작업 이후 추가 예정
+</details>
+
+<details>
+<summary>📎 Reference</summary>
+
+- [TanStack Query — Advanced Server Rendering](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr)
+- [Zustand — persist](https://zustand.docs.pmnd.rs/integrations/persisting-store-data)
+</details>
