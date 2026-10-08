@@ -34,7 +34,7 @@ ProductCard | Name, Subtitle, Price | 상품 목록 카드. 이미지는 카드 
 OrderSummary | Subtotal, Shipping, Total | 장바구니 · 주문서 금액 요약
 OrderCard | Date, Items, OrderNo, Amount | 주문 내역(회원) 목록 카드
 OrderItemRow | Name, Detail, LineTotal | 주문 상세의 상품 행
-Icon | bag, search, arrow-right, minus, plus, x, lock, check, user, grid, menu | 24px, 선 1.5px. 색은 토큰에 연결
+Icon | bag, search, arrow-right, minus, plus, x, lock, check, user, grid, menu, more, pencil, trash, chevron-down, arrow-left, image, inbox | 24px, 선 1.5px. 색은 토큰에 연결 (more부터는 관리자에서 추가)
 
 ## 🧩 데스크톱 전용
 
@@ -57,6 +57,48 @@ MobileFooter | — | 1단 구성
 
 
 
+## 🧩 관리자 (공통)
+
+관리자 전용 컴포넌트는 Components 페이지의 **Admin Components** 보드에 모았다. 쇼핑몰과 공유하는 컴포넌트(Button, Chip, Input, SearchBar)는 수정하지 않고 그대로 쓴다.
+
+Component | 속성 | Description
+-- | -- | --
+CategoryBadge | Category = Bread · Cake · Cookie · Beverage | 상품 테이블의 카테고리 표시. 배경은 카테고리 색 토큰
+StatusBadge | Status = 주문 접수 · 배송 준비중 · 배송중 · 배송 완료 · 주문 취소 | 주문 상태. 취소는 배경 없이 테두리만
+Checkbox | State = Unchecked · Checked · Indeterminate | 일괄 선택. 선택 색은 primary
+AdminSelect · AdminTextarea | Label, Placeholder | Input과 같은 모양의 선택 · 여러 줄 입력
+ImageOption | State = Default · Selected | 상품 이미지 선택지. 고정 이미지 12장 중 하나를 고름
+PasswordDialog | Title, Description | 데이터 변경 전 관리자 비밀번호 확인
+
+## 🧩 관리자 데스크톱
+
+Component | 속성 | Description
+-- | -- | --
+AdminSidebar | Active = Products · Orders | 사이드바(상품 · 주문). 하단에 쇼핑몰로 돌아가기
+AdminNavItem | State = Default · Active, Label | 사이드바 메뉴 항목. Active는 primary-200 배경
+AdminHeader | Title | 경로 + 오른쪽에 "조회는 누구나 가능 · 변경은 비밀번호 확인 후 실행" 안내
+ProductTableHeader · ProductRow | Name, Subtitle, Price | 상품 테이블. 썸네일(사각), 카테고리 배지, 행 끝 … 버튼
+OrderTableHeader · OrderRow | OrderNo, Date, Name, Phone, Address, Items, Amount | 주문 테이블. 체크박스 열 + 마스킹된 이름 · 연락처 · 주소 + 상태 배지 ▾
+RowActionMenu | — | 상품 행 … 메뉴(수정 · 삭제)
+StatusMenu | — | 주문 1건의 상태 변경 메뉴. 현재 상태에 체크
+BulkActionBar | Count | 주문을 선택하면 화면 하단에 뜨는 바 (n건 선택됨 · 상태 일괄 변경 · 선택 해제)
+BulkStatusMenu | Caption | 선택한 주문들을 맞출 상태 메뉴
+
+## 🧩 관리자 모바일
+
+Component | 속성 | Description
+-- | -- | --
+AdminMobileHeader | — | 로고 + ADMIN 태그
+AdminTabBar | Active = Products · Orders · Received | 하단 고정 탭 바(상품 · 주문 · 접수 · 쇼핑몰). 접수 탭에 새 주문 건수 배지
+MobileProductItem | Name, Price | 원형 썸네일 + 이름 + 카테고리 배지 + 가격, 끝에 … 버튼
+MobileOrderCard | State = Default · Unselected · Selected, OrderNo, Date, Customer, Address, Items, Amount | 주문 카드. 선택 모드에서는 체크박스가 붙고 상태 ▾는 숨김
+MobileStatusTabs | Active = 전체 · 접수 | 주문 상태 필터. 화면 폭을 나눈 밑줄 탭
+MobileActionSheet | Name, Meta | 상품 … 버튼의 하단 액션 시트(수정 · 삭제)
+MobileStatusSheet | OrderNo | 주문 1건의 상태 변경 시트
+MobileBulkBar | — | 선택 모드의 하단 바(전체 선택 · n건 상태 변경). 탭 바 자리를 대신함
+MobileBulkStatusSheet | — | 일괄 상태 변경 시트. 상태 하나를 고르고 버튼으로 확정
+MobilePasswordSheet | Title, Description | 비밀번호 확인 하단 시트
+
 ***
 
 <details>
@@ -69,5 +111,6 @@ MobileFooter | — | 1단 구성
 <summary>📎 Reference</summary>
 
 - [[Figma] Components 보드](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=4-338)
+- [[Figma] Admin Components 보드](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=57-2294)
 - [shadcn/ui](https://ui.shadcn.com/)
 </details>

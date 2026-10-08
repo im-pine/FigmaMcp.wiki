@@ -4,6 +4,7 @@
 
 - [[Figma] 디자인 파일](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u)
 - [[Figma] 쇼핑몰 화면 (Shop 페이지)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=0-1)
+- [[Figma] 관리자 화면 (Admin 페이지)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=3-3)
 - [[Figma] 컴포넌트 · 디자인 토큰 (Components 페이지)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=3-2)
 
 모든 화면 · 컴포넌트 · 토큰은 Figma MCP로 Figma 파일에 직접 생성했다.
@@ -14,6 +15,10 @@
 데스크톱 홈 | 모바일 홈
 -- | --
 <img width="540" alt="데스크톱 홈" src="images/home-desktop.jpg" /> | <img width="200" alt="모바일 홈" src="images/home-mobile.jpg" />
+
+관리자 주문 목록 (데스크톱) | 관리자 주문 선택 모드 (모바일)
+-- | --
+<img width="540" alt="관리자 주문 목록 데스크톱" src="images/admin-desktop.jpg" /> | <img width="200" alt="관리자 주문 선택 모드 모바일" src="images/admin-mobile.jpg" />
 
 ***
 
@@ -56,7 +61,7 @@ Pretendard는 Figma에서 쓸 수 없어 Noto Sans KR로 정했다. 두 서체 �
 영역 | 화면
 -- | --
 쇼핑몰 (데스크톱 · 모바일) | 홈, 상품 목록, 검색, 검색 결과, 상품 상세, 장바구니, 주문서, 결제창, 주문 완료, 마이페이지, 주문 내역(회원), 주문 상세
-관리자 | 관리자 디자인 단계에서 추가 예정
+관리자 (데스크톱 10개 · 모바일 12개) | 상품 목록, 상품 수정, 주문 목록, 주문 상세, 상태 변경, **상태 일괄 변경**, 주문 접수(모바일), 비밀번호 확인
 
 ## 모바일 재설계
 
@@ -84,6 +89,53 @@ Pretendard는 Figma에서 쓸 수 없어 Noto Sans KR로 정했다. 두 서체 �
 배경 | 오버레이 opacity 0 → 0.6 (200ms)
 닫기 | ✕ 또는 배경 탭 → 역순, 180ms ease-in
 이동 | 버블 탭 → 해당 카테고리가 선택된 상품 목록
+
+***
+
+## 관리자 화면
+
+shadcn/ui 기본 구성(사이드바 + 툴바 + 데이터 테이블)에 프로젝트 색 토큰만 입혔다. 조회는 누구나 가능하고, **저장 · 삭제 · 상태 변경은 모두 비밀번호 확인 후** 실행한다.
+
+### 모바일 재설계 (관리자)
+
+데스크톱 | 모바일
+-- | --
+사이드바 (상품 · 주문) | 로고만 있는 헤더 + **하단 고정 탭 바** (상품 · 주문 · **접수** · 쇼핑몰)
+상품 테이블 (사각 썸네일) | 원형 썸네일 목록 + 원형 카테고리 탭, 상품 추가는 떠 있는 버튼
+행 끝 … 메뉴 | 하단 액션 시트
+상품 수정 Dialog | 전체 화면 + 하단 고정 저장 버튼
+주문 테이블 + 상태 칩 | 주문 카드 + 밑줄 상태 탭
+상태 메뉴 · 비밀번호 Dialog | 하단 시트
+
+### 상태 관리
+
+주문 상태는 주문 접수 → 배송 준비중 → 배송중 → 배송 완료 순서로 진행하고, 주문 취소는 이 흐름 밖에 둔다.
+
+상태 | 배지 색
+-- | --
+주문 접수 | honey-200 배경
+배송 준비중 | primary-200 배경 (배지 토큰)
+배송중 | mauve-200 배경
+배송 완료 | brown-200 배경
+주문 취소 | 배경 없이 brown-400 테두리
+
+- **1건 변경:** 주문 행의 상태 배지 ▾ → 상태 메뉴(모바일은 시트) → 비밀번호 확인. 주문 상세에는 다음 단계로 바로 바꾸는 버튼을 둔다.
+- **일괄 변경:** 판매자가 여러 주문을 한꺼번에 준비하는 일이 잦아서 만들었다. **일괄로 바꿀 수 있는 것은 상태뿐**이다.
+
+```
+데스크톱: 체크박스로 주문 선택 → 하단 일괄 작업 바 → 상태 선택 → 비밀번호 확인
+모바일: 제목 줄의 '선택' → 카드 체크 → 하단 일괄 바 → 상태 시트 → 비밀번호 시트
+```
+
+- 모바일의 **접수** 탭은 주문 접수 상태만 걸러 보여 주는 바로가기다. 새 주문을 빠르게 준비하도록 건수 배지를 붙였고, 안에서도 같은 선택 · 일괄 변경을 쓴다.
+- 선택한 주문의 현재 상태가 달라도 고른 상태 하나로 맞춘다.
+
+### 개인정보와 스키마 대응
+
+- 이름 · 연락처 · 주소는 관리자 화면에서도 마스킹해서 보여준다. (홍\*동, 010-\*\*\*\*-0000)
+- 주문 상세는 주문자 정보와 받는 분 정보를 나눠 보여 준다.
+- 상태 이력은 저장할 테이블이 스키마에 없어서 화면에서 뺐다.
+- 상품 수정 폼은 스키마의 모든 편집 필드(이름 · 영문 이름 · 카테고리 · 가격 · 설명 · 원재료 · 알레르기 · 보관 방법 · 추천 여부)를 담는다. 이미지는 업로드 없이 고정 이미지 중 선택한다.
 
 ***
 
@@ -143,4 +195,7 @@ Pretendard는 Figma에서 쓸 수 없어 Noto Sans KR로 정했다. 두 서체 �
 - [[Figma] Typography 보드](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=4-280)
 - [[Figma] 상품 버블 메뉴 (모바일)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=16-1621)
 - [[Figma] 마이페이지 흐름 노트](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=25-2266)
+- [[Figma] 관리자 주문 상세 (데스크톱)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=76-5308)
+- [[Figma] 관리자 일괄 선택 (데스크톱)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=78-5500)
+- [[Figma] 관리자 선택 모드 (모바일)](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u/FigmaMcp?node-id=79-6144)
 </details>
