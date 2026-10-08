@@ -23,3 +23,4 @@
 
 - ⏱️ [Time](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Time) — 측정 방식, 단계별 기록과 회고
 - 🤖 [Figma MCP](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Figma%E2%80%90MCP) — 플랜 한도, 크레딧, 이미지 생성 방법
+- 🛠️ [Troubleshooting](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Troubleshooting) — 개발 중 겪은 문제와 해결 방법

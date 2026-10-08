@@ -14,3 +14,4 @@
 
 - ⏱️ [Time](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Time)
 - 🤖 [Figma MCP](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Figma%E2%80%90MCP)
+- 🛠️ [Troubleshooting](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Troubleshooting)
