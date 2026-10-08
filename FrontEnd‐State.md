@@ -27,7 +27,14 @@ Local State | 주문서 입력, UI 상태 | 컴포넌트 | React state
 
 ### 규칙
 
-- TanStack Query로 관리하는 화면은 `invalidateQueries`로만 갱신한다. Next.js의 `revalidatePath`와 섞으면 데이터 출처가 둘이 되어 화면이 엇갈릴 수 있다.
+Next.js 16은 Cache Components가 기본이라, Server Component에서 조회한 데이터는 서버 캐시(`'use cache'` + `cacheTag`)에 남는다. 그래서 데이터를 바꾼 뒤에는 두 캐시를 각각 갱신한다.
+
+캐시 | 갱신 방법
+-- | --
+서버 캐시 (Server Component에서 조회한 데이터) | Server Action 안에서 `updateTag(<tag>)`
+클라이언트 캐시 (TanStack Query로 들고 있는 목록) | `useMutation` 성공 시 `invalidateQueries`
+
+- 같은 데이터를 두 경로로 그리지 않는다. 화면마다 서버 조회(Server Component)와 클라이언트 조회(TanStack Query) 중 하나를 고른다.
 
 ***
 

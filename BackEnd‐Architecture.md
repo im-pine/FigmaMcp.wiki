@@ -13,7 +13,7 @@
 
 작업 | 방식
 -- | --
-조회 | Server Component에서 Prisma로 직접 조회
+조회 | Server Component에서 services 호출. DB 조회는 `'use cache'` + `cacheLife` + `cacheTag`로 캐시하거나 `<Suspense>`로 감싼다 (Next.js 16 Cache Components)
 변경 (생성 · 수정 · 삭제) | Server Action (Next.js가 POST 엔드포인트를 자동 생성)
 입력 검증 | Server Action 안에서 Zod로 검증한 뒤 DB 반영
 
@@ -83,7 +83,7 @@ lib/services/*     ← Zod 검증 + Prisma 로직
 관리자 폼 입력 + 관리자 비밀번호
  └─ useMutation → Server Action 호출
      └─ 비밀번호 확인 → Zod 검증 → Prisma로 DB 반영
-         └─ invalidateQueries → 목록 자동 갱신
+         └─ updateTag(<tag>) → 서버 캐시 갱신, invalidateQueries → 클라이언트 목록 갱신
 ```
 
 ***
