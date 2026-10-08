@@ -38,6 +38,16 @@ Next.js 16은 Cache Components가 기본이라, Server Component에서 조회한
 
 ***
 
+## URL 상태 — 목록의 카테고리 · 검색어 · 정렬
+
+상품 목록의 필터 상태는 store가 아니라 **주소(`?category=&q=&sort=`)** 에 둔다. 새로고침 · 뒤로 가기 · 링크 공유에서 같은 화면이 나오고, 서버 컴포넌트가 같은 값을 바로 읽어 조회하기 때문이다.
+
+- 정렬(`sort=latest|popular`)의 기본값은 인기순이라 주소에서 뺀다. 모르는 값은 인기순으로 처리한다.
+- 카테고리 칩 · 검색어 지우기를 눌러도 정렬은 유지한다.
+- 정렬 메뉴는 클라이언트 컴포넌트가 `router.push`로 주소만 바꾸고, 목록은 서버가 다시 그린다. `useSearchParams`를 쓰므로 Suspense 안에 둔다.
+
+***
+
 ## Zustand
 
 ### 선택 이유
@@ -56,6 +66,12 @@ persist 옵션: skipHydration: true
  └─ 클라이언트에서 useEffect → useCartStore.persist.rehydrate()
 ```
 
+### 장바구니 store
+
+- 저장 키 `pine-bakery-cart`(localStorage). 같은 상품이라도 **포장 옵션(선물 포장)이 다르면 별도 줄**이다 (구분 기준: 상품 id + giftWrap).
+- store에는 표시용 상품 정보(이름 · 가격 · 이미지 등 `Product`의 일부)를 스냅샷으로 담는다. 금액은 아래처럼 서버가 다시 계산한다.
+- 쇼핑몰 레이아웃의 한 컴포넌트(`CartHydrator`)가 마운트 후 한 번 `rehydrate()`를 호출하고, 수량 배지는 0이면 그리지 않으므로, 서버 렌더(빈 장바구니)와 hydration 직후 화면이 일치하고 그 뒤에 수량이 나타난다.
+
 ### 장바구니 금액
 
 장바구니는 브라우저에 저장되므로 사용자가 가격을 바꿔 보낼 수 있다.
@@ -68,7 +84,7 @@ persist 옵션: skipHydration: true
 <details>
 <summary>💻 Code</summary>
 
-- [장바구니 store] 코드 작업 이후 추가 예정
+- `src/features/shop/cart/store.ts`, `src/features/shop/product/components/SortSelect.tsx`
 - [Query 설정] 코드 작업 이후 추가 예정
 </details>
 

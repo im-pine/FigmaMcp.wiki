@@ -25,18 +25,41 @@
 
 ### Services 계층
 
-DB 로직은 Server Action 안에 직접 쓰지 않고 `lib/services`의 함수로 분리한다.
+DB 로직은 Server Action 안에 직접 쓰지 않고 `src/server/services`의 함수로 분리한다.
 외부 API가 필요해지면 같은 함수를 Route Handler로 감싸기만 하면 된다.
 
 ```
-lib/services/*     ← Zod 검증 + Prisma 로직
+src/server/services/*  ← Prisma 로직 (쇼핑몰 · 관리자 공용)
  ├─ Server Action   (현재 사용)
  └─ Route Handler   (외부 API가 필요할 때 추가)
 ```
 
+### 폴더 구조와 경계
+
+```
+src/app/(shop)/…, src/app/admin/…   라우트 (얇게: features 컴포넌트를 조합)
+src/features/shop/<도메인>/          쇼핑몰 전용 (components · hooks · actions.ts · store.ts)
+src/features/admin/<도메인>/         관리자 전용
+src/shared/                          공통 (ui · lib · constants · styles)
+src/server/                          서버 전용 (db · services · auth)
+```
+
+병렬 작업(여러 Claude 세션)이 서로의 파일을 건드리지 않도록 **경계를 ESLint로 강제**한다.
+
+- `features/shop` ↛ `features/admin`, `features/admin` ↛ `features/shop`
+- `shared` ↛ `features`, `server`
+- 두 영역에서 쓰는 것은 `shared/`로 올린다.
+- `schema.prisma` · `shared/ui` · 토큰은 공통 영역이라 기능 작업 중에는 직접 고치지 않고 별도 PR로 바꾼다.
+
+### 캐시 (Next.js 16 Cache Components)
+
+- 상품 조회는 `'use cache'` + `cacheLife("hours")` + `cacheTag`로 캐시한다. 태그: `products`(상품 전체), `product:<slug>`(상세), `product-sales`(판매수가 바뀌면 갱신되는 정렬 목록).
+- `searchParams`나 쿠키를 읽는 화면(상품 목록, 주문조회)은 요청 시점 값이 필요하므로 `<Suspense>`로 감싸 부분 렌더링(Partial Prerendering)한다. `usePathname`을 쓰는 클라이언트 컴포넌트도 같은 이유로 Suspense가 필요하다.
+- 변경 후 캐시 갱신은 Server Action 안에서 `updateTag`로 한다 (주문 생성 → `product-sales`).
+
 ### 규칙
 
-- `lib/services/*` 상단에 `import 'server-only'`를 둬, 클라이언트 컴포넌트가 실수로 import하면 빌드 에러가 나게 한다.
+- `src/server/**` 파일 상단에 `import 'server-only'`를 둬, 클라이언트 컴포넌트가 실수로 import하면 빌드 에러가 나게 한다.
 - `'use server'`는 `actions.ts`에만 붙인다. export된 함수는 전부 공개 엔드포인트가 되기 때문이다.
 - 클라이언트 컴포넌트는 Prisma 타입을 `import type`으로만 가져와, Prisma 클라이언트가 브라우저 번들에 포함되지 않게 한다.
 - 검증 실패는 throw 대신 `safeParse` 결과를 `{ errors }`로 반환한다. 운영 환경에서는 throw한 메시지가 숨겨져 폼에 필드별 오류를 보여줄 수 없다.
@@ -102,8 +125,8 @@ lib/services/*     ← Zod 검증 + Prisma 로직
 <details>
 <summary>💻 Code</summary>
 
-- [lib/services] 코드 작업 이후 추가 예정
-- [Server Actions] 코드 작업 이후 추가 예정
+- `src/server/services/product.ts`, `src/server/services/order/*`
+- `src/features/shop/checkout/actions.ts`, `src/features/shop/mypage/actions.ts`
 </details>
 
 <details>
