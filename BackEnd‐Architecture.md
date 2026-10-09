@@ -113,7 +113,11 @@ src/server/                          서버 전용 (db · services · auth)
 
 ## 배포
 
-- Hosting: Vercel
+- 배포 주소: [bakery.im-pine.com](https://bakery.im-pine.com/)
+- Hosting: Vercel (`main` 브랜치 기준 자동 배포)
+- 배포할 때마다 `vercel-build`(`prisma migrate deploy && next build`)가 DB 마이그레이션을 먼저 적용한다. 일반 `build`에는 마이그레이션을 넣지 않아 로컬 · CI 빌드는 DB를 바꾸지 않는다.
+- 새 DB에는 최초 한 번 시드(상품 · 데모 주문)를 직접 넣고(`DATABASE_URL="<배포 DB>" pnpm db:seed`) 다시 배포한다. 시드는 자동으로 돌리지 않는다(데이터가 중복될 수 있음).
+- 상품이 하나도 없는 새 DB에서도 첫 배포가 되도록 상품 상세의 `generateStaticParams`가 비어 있으면 자리표시 주소를 돌려준다. Cache Components는 이 목록이 비면 빌드를 거부하기 때문이다 ([Troubleshooting](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Troubleshooting) 참고).
 - 로컬 DB는 Docker의 PostgreSQL 컨테이너에 이 프로젝트 전용 DB를 만들어 사용한다.
 - 배포 환경의 DB 연결 정보는 Vercel 환경 변수 `DATABASE_URL`로 주입하며, 서버리스 환경에서 연결 수가 늘어나지 않도록 pooled 연결 주소를 쓴다.
 - 개발 서버의 hot reload로 Prisma 연결이 쌓이지 않도록 Prisma 클라이언트는 `globalThis` 싱글톤으로 만든다.

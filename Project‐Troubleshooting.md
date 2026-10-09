@@ -117,6 +117,39 @@ fallback을 주소를 읽지 않는 단순한 링크(`AccountMenuFallback`)로 �
 
 ***
 
+## 3. 첫 Vercel 배포 실패 — 빈 DB의 테이블 없음 · 상품 없음
+
+### 문제
+
+새 DB로 처음 배포했더니 두 가지 오류가 연달아 났다.
+
+1. `The table public.Product does not exist` (P2021) — 앱이 상품을 조회하는데 테이블이 없다.
+2. 테이블을 만든 뒤에도 `all generateStaticParams functions must return at least one result`로 빌드 실패 — 상품이 0개다.
+
+### 원인
+
+- **테이블 없음:** 로컬에서는 `prisma migrate dev`로 DB를 만들었는데, Vercel 빌드(`next build`)는 마이그레이션을 실행하지 않는다. 배포 DB는 비어 있었다.
+- **빌드 실패:** 상품 상세는 빌드할 때 DB의 상품 목록으로 페이지를 미리 만든다(`generateStaticParams`). Next.js 16(Cache Components)은 이 목록이 비면 빌드를 거부한다. "상품이 항상 있다"는 전제로 짠 코드였고, 시드 전의 새 DB가 이 전제를 깼다. 로컬에서 상품을 전부 지워도 똑같이 재현됐다.
+
+### 해결
+
+- `package.json`에 **`vercel-build`** 스크립트(`prisma migrate deploy && next build`)를 추가했다. Vercel은 이 스크립트가 있으면 `build` 대신 실행해 배포마다 마이그레이션을 먼저 적용한다. 로컬 · CI의 `pnpm build`는 그대로라 DB를 바꾸지 않는다. (`migrate dev`가 아니라 운영용 `migrate deploy`)
+- 상품이 없으면 `generateStaticParams`가 자리표시 주소(`_`) 하나를 돌려준다. 이 주소는 404가 되고 실제 상품에는 영향이 없다. 상품이 있으면 기존과 같다. 홈의 "가장 많이 찾는 빵" 구역은 비어 있을 때 안내 문구를 보여 준다.
+- 시드는 자동으로 돌리지 않고 최초 한 번 직접 넣는다(중복 방지).
+
+### 확인
+
+- 빈 DB(마이그레이션만 적용)에서 수정 전에는 같은 오류로 실패하는 것을 재현한 뒤, 수정 후 빌드 · 12개 경로 응답 · 콘솔 에러 0건을 확인했다.
+- Vercel 미리보기 로그에서 `Applying migration …`(최초) → `No pending migrations`(이후)를 확인했다.
+
+### 배운 점
+
+- **"로컬에서 되는 것"과 "빈 환경에서 되는 것"은 다르다.** 배포는 빈 DB에서 시작한다. 빈 상태(상품 0개 · 주문 0건)를 일부러 만들어 빌드와 화면을 확인한다.
+- **배포 명령이 DB를 준비하지 않으면 마이그레이션은 직접 해야 한다.** 운영용 명령(`migrate deploy`)을 배포 스크립트에 넣는다.
+- 빌드 시점 데이터에 의존하는 코드(`generateStaticParams`)는 데이터가 없을 때의 동작을 정한다.
+
+***
+
 <details>
 <summary>💻 Code</summary>
 

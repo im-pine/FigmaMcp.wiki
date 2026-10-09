@@ -3,6 +3,22 @@
 목적은 쇼핑몰 자체보다 **AI를 활용한 쇼핑몰 제작이 실제로 얼마나 걸리는지** 측정하는 데 있다.
 프로젝트 설계부터 마무리까지 단계별 소요 시간을 기록하고, 목표 시간(1일, 업무 시간 기준 8시간)과 비교한다.
 
+## 🥐 [배포된 사이트 바로 가기 → bakery.im-pine.com](https://bakery.im-pine.com/)
+
+PC · 모바일 모두 같은 주소로 열린다 (모바일은 하단 탭 바 · 카테고리 버블 메뉴 구성).
+
+바로 가기 | 주소
+-- | --
+쇼핑몰 홈 | [bakery.im-pine.com](https://bakery.im-pine.com/)
+상품 목록 (카테고리 · 검색 · 정렬) | [/products](https://bakery.im-pine.com/products)
+주문 내역 (회원 화면) | [/mypage](https://bakery.im-pine.com/mypage) → **임시 로그인**
+관리자 (조회는 누구나) | [/admin](https://bakery.im-pine.com/admin)
+
+추천 순서: 상품 담기 → 장바구니 → 주문서 → 결제창(데모) → 주문 완료 → 마이페이지 임시 로그인 → 관리자에서 상태 변경 확인.
+데모 사이트이므로 **실제 개인정보를 입력하지 않는다.** 관리자의 변경은 비밀번호가 필요하다.
+
+***
+
 - [GitHub 저장소](https://github.com/im-pine/FigmaMcp)
 - [Figma 디자인 파일](https://www.figma.com/design/K2JSj6AYetrUr0BpoN4R7u)
 
