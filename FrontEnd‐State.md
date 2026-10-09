@@ -6,35 +6,37 @@
 
 구분 | 데이터 | 저장 위치 | 관리 도구
 -- | -- | -- | --
-Server State | 상품, 주문, 주문 상태 | PostgreSQL | TanStack Query
+Server State | 상품, 주문, 주문 상태 | PostgreSQL | Next.js 서버 캐시 (`use cache` + `updateTag`)
 Client State | 장바구니, 상품 옵션 선택 | 브라우저 localStorage | Zustand
 Local State | 주문서 입력, UI 상태 | 컴포넌트 | React state
 
 ***
 
-## TanStack Query
+## 서버 상태 — Next.js 서버 캐시
 
-### 선택 이유
+### 처음 계획과 바뀐 점
 
-관리자가 상품이나 주문 상태를 변경하면 목록 화면에 바로 반영되어야 한다.
-캐싱, 재요청, mutation 이후 동기화가 필요하므로 서버 상태 관리를 TanStack Query에 맡긴다.
+설계 단계에서는 관리자 목록의 변경 후 동기화를 위해 **TanStack Query**(`dehydrate` → `HydrationBoundary`, `useMutation` → `invalidateQueries`)를 쓰기로 했다.
+실제 구현에서는 쇼핑몰과 관리자 모두 **Server Component에서 조회하고, 변경한 Server Action 안에서 `updateTag`로 서버 캐시를 갱신**하는 것만으로 충분해 TanStack Query를 쓰지 않았다.
+
+- Server Action이 끝나면 Next.js가 바뀐 화면을 다시 받아 오므로, 변경 직후 목록이 바로 반영된다. 클라이언트에 같은 데이터를 한 벌 더 들고 있을 필요가 없었다.
+- 캐시가 한 곳(서버)뿐이라 "서버 캐시는 갱신했는데 클라이언트 캐시는 오래된" 불일치가 생기지 않는다.
+- 패키지와 `QueryProvider`는 설치돼 있지만 사용하는 화면은 없다. 클라이언트에서 주기적으로 다시 불러오기(polling) · 무한 스크롤이 필요해지면 그때 쓴다.
 
 ### 사용 방식
 
-- Server Component에서 미리 조회한 데이터를 `dehydrate` → `HydrationBoundary`로 Query 캐시에 넘겨 첫 화면을 바로 표시한다.
-- 변경은 `useMutation` → Server Action 호출 → 성공 시 `invalidateQueries`로 목록을 갱신한다.
-- `staleTime`을 설정해 서버에서 받은 첫 데이터를 화면이 뜨자마자 다시 요청하지 않게 한다.
+- 조회: Server Component에서 `server/services`를 부르고, 조회 함수에 `'use cache'` + `cacheLife` + `cacheTag`를 붙인다.
+- 변경: Server Action(`actions.ts`) → services → 같은 Action 안에서 `updateTag(<tag>)`.
+- 요청 시점 값(쿠키 · 주소 값)이 필요한 부분만 `<Suspense>`로 감싼다 ([Troubleshooting](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Troubleshooting) 참고).
 
-### 규칙
+### 캐시 태그
 
-Next.js 16은 Cache Components가 기본이라, Server Component에서 조회한 데이터는 서버 캐시(`'use cache'` + `cacheTag`)에 남는다. 그래서 데이터를 바꾼 뒤에는 두 캐시를 각각 갱신한다.
-
-캐시 | 갱신 방법
--- | --
-서버 캐시 (Server Component에서 조회한 데이터) | Server Action 안에서 `updateTag(<tag>)`
-클라이언트 캐시 (TanStack Query로 들고 있는 목록) | `useMutation` 성공 시 `invalidateQueries`
-
-- 같은 데이터를 두 경로로 그리지 않는다. 화면마다 서버 조회(Server Component)와 클라이언트 조회(TanStack Query) 중 하나를 고른다.
+태그 | 붙는 조회 | 갱신하는 곳
+-- | -- | --
+`products` | 상품 목록 · 상세 · 추천 | 관리자 상품 등록 · 수정 · 삭제
+`product:<slug>` | 상품 상세 | 관리자 상품 수정 · 삭제
+`product-sales` | 인기순 목록 | 주문 생성, 관리자 주문 취소 · 복원
+`orders` | 쇼핑몰 주문 내역, 관리자 주문 목록 · 건수 | 주문 생성, 관리자 주문 상태 변경
 
 ***
 
@@ -59,7 +61,7 @@ Jotai처럼 atom 단위로 나누기보다, 장바구니의 상태와 action(담
 ### Hydration 처리
 
 `persist`로 저장한 장바구니는 브라우저에만 있어서, 서버가 그린 화면(빈 장바구니)과 브라우저 화면이 달라지는 hydration 불일치가 생길 수 있다.
-TanStack Query의 hydration은 서버 데이터만 다루므로 이 문제를 해결하지 않는다.
+서버 캐시는 서버 데이터만 다루므로 이 문제를 해결하지 않는다.
 
 ```
 persist 옵션: skipHydration: true
@@ -91,6 +93,7 @@ persist 옵션: skipHydration: true
 <details>
 <summary>📎 Reference</summary>
 
-- [TanStack Query — Advanced Server Rendering](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr)
+- [Next.js — use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache)
+- [Next.js — updateTag](https://nextjs.org/docs/app/api-reference/functions/updateTag)
 - [Zustand — persist](https://zustand.docs.pmnd.rs/integrations/persisting-store-data)
 </details>

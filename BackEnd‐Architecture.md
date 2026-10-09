@@ -104,9 +104,9 @@ src/server/                          서버 전용 (db · services · auth)
 
 ```
 관리자 폼 입력 + 관리자 비밀번호
- └─ useMutation → Server Action 호출
+ └─ Server Action 호출
      └─ 비밀번호 확인 → Zod 검증 → Prisma로 DB 반영
-         └─ updateTag(<tag>) → 서버 캐시 갱신, invalidateQueries → 클라이언트 목록 갱신
+         └─ updateTag(<tag>) → 서버 캐시 갱신 → 바뀐 목록이 화면에 바로 반영
 ```
 
 ***
