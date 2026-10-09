@@ -116,7 +116,11 @@ OrderItem | 주문 상품 줄 | 주문 시점의 상품명 · 단가를 **스냅
 <details>
 <summary>💻 Code</summary>
 
-- `prisma/schema.prisma`, `src/server/services/order/{create,lookup,sales}.ts`, `prisma/lib/recount.ts`
+- [schema.prisma](https://github.com/im-pine/FigmaMcp/blob/main/prisma/schema.prisma)
+- [주문 생성](https://github.com/im-pine/FigmaMcp/blob/main/src/server/services/order/create.ts)
+- [비회원 주문조회](https://github.com/im-pine/FigmaMcp/blob/main/src/server/services/order/lookup.ts)
+- [판매수 갱신](https://github.com/im-pine/FigmaMcp/blob/main/src/server/services/order/sales.ts)
+- [판매수 재계산](https://github.com/im-pine/FigmaMcp/blob/main/prisma/lib/recount.ts)
 </details>
 
 <details>

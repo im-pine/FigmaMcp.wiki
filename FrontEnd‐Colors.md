@@ -74,7 +74,8 @@ border/default · border/strong | brown-300 · 900 | 테두리
 <details>
 <summary>💻 Code</summary>
 
-- [Tailwind 색상 설정] 코드 작업 이후 추가 예정
+- [디자인 토큰 (색 스케일 · 시맨틱 토큰)](https://github.com/im-pine/FigmaMcp/blob/main/src/shared/styles/tokens.css)
+- [Tailwind 색상 · 텍스트 스타일 설정 (@theme · @utility)](https://github.com/im-pine/FigmaMcp/blob/main/src/app/globals.css)
 </details>
 
 <details>

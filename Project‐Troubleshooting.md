@@ -120,10 +120,12 @@ fallback을 주소를 읽지 않는 단순한 링크(`AccountMenuFallback`)로 �
 <details>
 <summary>💻 Code</summary>
 
-- 주문 내역: `src/features/shop/mypage/components/MemberOrderList.tsx`, `src/app/(shop)/mypage/orders/page.tsx`
-- 돌아가기 링크: `src/features/shop/mypage/components/OrderDetail.tsx`
-- 주문 목록 캐시: `src/server/services/order/member.ts`
-- 마이페이지 아이콘: `src/features/shop/layout/AccountMenu.tsx`, `AccountEntry.tsx`
+- [주문 내역](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/mypage/components/MemberOrderList.tsx)
+- [주문 내역 페이지](https://github.com/im-pine/FigmaMcp/blob/main/src/app/%28shop%29/mypage/orders/page.tsx)
+- [주문 상세 (돌아가기 링크 · Suspense 분리)](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/mypage/components/OrderDetail.tsx)
+- [주문 목록 캐시](https://github.com/im-pine/FigmaMcp/blob/main/src/server/services/order/member.ts)
+- [마이페이지 아이콘](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/layout/AccountMenu.tsx)
+- [마이페이지 아이콘 (Suspense)](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/layout/AccountEntry.tsx)
 </details>
 
 <details>

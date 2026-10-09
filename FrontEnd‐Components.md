@@ -104,7 +104,9 @@ MobilePasswordSheet | Title, Description | 비밀번호 확인 하단 시트
 <details>
 <summary>💻 Code</summary>
 
-- [컴포넌트 구현] 코드 작업 이후 추가 예정
+- [공통 UI (shared/ui)](https://github.com/im-pine/FigmaMcp/tree/main/src/shared/ui)
+- [쇼핑몰 레이아웃 (헤더 · 푸터 · 하단 탭 바 · 버블 메뉴)](https://github.com/im-pine/FigmaMcp/tree/main/src/features/shop/layout)
+- [관리자 공통 (비밀번호 확인 · 하단 시트 · 체크박스)](https://github.com/im-pine/FigmaMcp/tree/main/src/features/admin/common)
 </details>
 
 <details>

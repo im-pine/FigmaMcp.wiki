@@ -86,8 +86,9 @@ persist 옵션: skipHydration: true
 <details>
 <summary>💻 Code</summary>
 
-- `src/features/shop/cart/store.ts`, `src/features/shop/product/components/SortSelect.tsx`
-- [Query 설정] 코드 작업 이후 추가 예정
+- [장바구니 store (Zustand + persist)](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/cart/store.ts)
+- [상품 조회 캐시 (use cache + cacheTag)](https://github.com/im-pine/FigmaMcp/blob/main/src/server/services/product.ts)
+- [정렬 메뉴 (주소 상태)](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/product/components/SortSelect.tsx)
 </details>
 
 <details>

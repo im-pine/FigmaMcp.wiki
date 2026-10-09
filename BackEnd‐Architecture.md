@@ -125,8 +125,13 @@ src/server/                          서버 전용 (db · services · auth)
 <details>
 <summary>💻 Code</summary>
 
-- `src/server/services/product.ts`, `src/server/services/order/*`
-- `src/features/shop/checkout/actions.ts`, `src/features/shop/mypage/actions.ts`
+- [services](https://github.com/im-pine/FigmaMcp/tree/main/src/server/services)
+- [쇼핑몰 주문 Server Action](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/checkout/actions.ts)
+- [마이페이지 Server Action](https://github.com/im-pine/FigmaMcp/blob/main/src/features/shop/mypage/actions.ts)
+- [관리자 상품 Server Action](https://github.com/im-pine/FigmaMcp/blob/main/src/features/admin/product/actions.ts)
+- [관리자 주문 Server Action](https://github.com/im-pine/FigmaMcp/blob/main/src/features/admin/order/actions.ts)
+- [관리자 비밀번호 확인](https://github.com/im-pine/FigmaMcp/blob/main/src/server/auth/admin-password.ts)
+- [개인정보 마스킹](https://github.com/im-pine/FigmaMcp/blob/main/src/shared/lib/mask.ts)
 </details>
 
 <details>

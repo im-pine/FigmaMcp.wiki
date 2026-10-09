@@ -221,7 +221,9 @@ shadcn/ui 기본 구성(사이드바 + 툴바 + 데이터 테이블)에 프로�
 <summary>💻 Code</summary>
 
 - [이미지 파일](https://github.com/im-pine/FigmaMcp/tree/main/public/images)
-- [화면 구현] 코드 작업 이후 추가 예정
+- [쇼핑몰 라우트](https://github.com/im-pine/FigmaMcp/tree/main/src/app/%28shop%29)
+- [쇼핑몰 화면 구현](https://github.com/im-pine/FigmaMcp/tree/main/src/features/shop)
+- [관리자 화면 구현](https://github.com/im-pine/FigmaMcp/tree/main/src/features/admin)
 </details>
 
 <details>
