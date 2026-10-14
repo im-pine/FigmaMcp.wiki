@@ -46,13 +46,15 @@ KFC 모바일 앱 | 모바일 원형 카테고리 아이콘 탭
 
 용도 | 서체
 -- | --
-제목 | Noto Serif KR
+제목 | Noto Sans KR (굵게 · 자간 좁게)
 본문, UI | Noto Sans KR
 섹션 라벨 | Noto Sans KR, 영문 대문자, 자간 넓게 (예: `OUR BAKERY`)
 
-Pretendard는 Figma에서 쓸 수 없어 Noto Sans KR로 정했다. 두 서체 모두 Google Fonts에 있어 `next/font`로 디자인과 같은 서체를 쓴다.
+Pretendard는 Figma에서 쓸 수 없어 Noto Sans KR로 정했다. Google Fonts에 있어 `next/font`로 디자인과 같은 서체를 쓴다.
 
-섹션은 **작은 라벨 → 세리프 제목 → 본문 → 버튼** 순서를 반복한다.
+처음에는 제목에 한글 세리프(Noto Serif KR)를 썼지만, 세리프 한글은 글자 조각이 커서 제목 몇 글자 때문에 화면마다 폰트 전송량의 65–75%를 차지했다. 성능 개선 때 서체를 하나로 줄였다 ([Performance](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Performance) 개선 3).
+
+섹션은 **작은 라벨 → 굵은 제목 → 본문 → 버튼** 순서를 반복한다.
 
 ***
 

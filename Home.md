@@ -40,4 +40,5 @@ PC · 모바일 모두 같은 주소로 열린다 (모바일은 하단 탭 바 �
 - ⏱️ [Time](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Time) — 측정 방식, 단계별 기록과 회고
 - 🤖 [Figma MCP](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Figma%E2%80%90MCP) — 플랜 한도, 크레딧, 이미지 생성 방법
 - 🧪 [Testing](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Testing) — 테스트 구성, 도구 선정 사유, 실행 방법
+- 🚀 [Performance](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Performance) — Lighthouse 측정 · 개선 5건 (모바일 점수 78–97 → 93–99, 주문 상세 이동 2.47s → 0.58s, 이미지 목록 처리)
 - 🛠️ [Troubleshooting](https://github.com/im-pine/FigmaMcp/wiki/Project%E2%80%90Troubleshooting) — 개발 중 겪은 문제와 해결 방법
